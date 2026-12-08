@@ -1,115 +1,153 @@
-# How do we translate binary subtractor in the logic gates
+# How to Build a Binary Subtractor Using Logic Gates
 
-## 1. Two important types of binary subtractors
+## 1. Two types of binary subtractors
 
 There are two important types:
 
 1. **Half Subtractor** — subtracts one binary bit from another.
 2. **Full Subtractor** — subtracts two bits and also accounts for a borrow coming from the previous column.
 
-We start with the Half Subtractor and build up to the Full Subtractor.
+We will start with the Half Subtractor and then build up to the Full Subtractor.
 
 ## 2. Half Subtractor
 
-A Half Subtractor has four signals:
+A Half Subtractor has two inputs and two outputs:
 
 - **Input A** — the number we are subtracting from.
 - **Input B** — the number we are subtracting.
-- **Output D** — the difference.
-- **Output Borrow** — whether we need to borrow.
+- **Difference (D)** — the result bit.
+- **Borrow** — indicates whether the calculation needs to borrow from the next higher position.
 
 It performs:
 
-\[
-A-B
-\]
+$$
+A - B
+$$
 
 For example:
 
-\[
-1_2-0_2=1_2
-\]
+$$
+1_2 - 0_2 = 1_2
+$$
 
 The difference is 1, and no borrowing is needed.
 
 ## 3. Truth table
 
-The truth table shows all possible input combinations:
+The truth table shows all possible combinations of the two inputs:
 
-| A | B | Difference (D) | Borrow |
-|---:|---:|---:|---:|
+| Input A | Input B | Difference (D) | Borrow |
+|:---:|:---:|:---:|:---:|
 | 0 | 0 | 0 | 0 |
 | 0 | 1 | 1 | 1 |
 | 1 | 0 | 1 | 0 |
 | 1 | 1 | 0 | 0 |
 
-Notice:
+**What can we notice?**
 
-- Difference is 1 when A and B are different.
+- The Difference is 1 when A and B are different.
 - Borrow is 1 only when A is 0 and B is 1.
 
-## 4. Translating the Half Subtractor into logic gates
+## 4. Building the Half Subtractor with logic gates
 
-The two outputs are produced by separate logic expressions.
+The two outputs are calculated separately.
 
-### Difference — XOR gate
+### A. Difference — XOR gate
 
-The XOR gate produces 1 when its two inputs are different:
+An XOR gate outputs 1 when its two inputs are different.
 
-\[
-D=A\oplus B
-\]
+The Boolean expression is:
 
-### Borrow — NOT and AND gates
+$$
+D = A \oplus B
+$$
 
-First, invert A using a NOT gate. Then combine the result with B using an AND gate:
+### B. Borrow — NOT and AND gates
 
-\[
-Borrow=\overline{A}\land B
-\]
+To calculate Borrow:
 
-Therefore, a Half Subtractor can be built using:
+1. Send input A through a **NOT gate**. This changes A to its opposite value.
+2. Send the NOT output and input B into an **AND gate**.
 
-- One XOR gate for the Difference output.
-- One NOT gate and one AND gate for the Borrow output.
+The Boolean expression is:
 
-## 5. Example: A = 0 and B = 1
+$$
+Borrow = \overline{A} \land B
+$$
 
-Difference:
+Therefore, the Half Subtractor uses:
 
-\[
-D=0\oplus1=1
-\]
+- One XOR gate to calculate the Difference.
+- One NOT gate and one AND gate to calculate Borrow.
 
-Borrow:
+## 5. Worked example: A = 0, B = 1
 
-\[
-Borrow=\overline{0}\land1
-\]
+We want to subtract:
 
-\[
-Borrow=1\land1=1
-\]
+$$
+0_2 - 1_2
+$$
 
-So the outputs are:
+**Step 1 — Calculate the Difference**
 
-\[
-\boxed{D=1,\quad Borrow=1}
-\]
+Using the XOR expression:
 
-This matches the subtraction:
+$$
+D = A \oplus B
+$$
 
-\[
-0_2-1_2
-\]
+Substitute A = 0 and B = 1:
+
+$$
+D = 0 \oplus 1 = 1
+$$
+
+**Step 2 — Calculate Borrow**
+
+Using the Borrow expression:
+
+$$
+Borrow = \overline{A} \land B
+$$
+
+Substitute A = 0 and B = 1:
+
+$$
+Borrow = \overline{0} \land 1
+$$
+
+The NOT gate changes 0 into 1:
+
+$$
+Borrow = 1 \land 1 = 1
+$$
+
+**Final outputs:**
+
+$$
+\boxed{D = 1, \qquad Borrow = 1}
+$$
 
 The result bit is 1, and a borrow is required.
 
 ## 6. Summary
 
-| Output | Logic expression | Gate(s) |
-|---|---|---|
-| Difference | \(D=A\oplus B\) | XOR |
-| Borrow | \(Borrow=\overline{A}\land B\) | NOT and AND |
+The Half Subtractor has two outputs:
+
+**Difference**
+
+$$
+D = A \oplus B
+$$
+
+Gate used: **XOR**
+
+**Borrow**
+
+$$
+Borrow = \overline{A} \land B
+$$
+
+Gates used: **NOT and AND**
 
 A Half Subtractor handles two input bits. A Full Subtractor extends this idea by also accepting a borrow from the previous column.
